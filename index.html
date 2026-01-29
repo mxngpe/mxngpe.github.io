@@ -24,12 +24,14 @@
     }
 
     body {
-      background: var(--bg);
+      background: linear-gradient(135deg, #0f0f11 0%, #14141a 100%);
       color: var(--text);
       font-family: 'Inter', system-ui, sans-serif;
       line-height: 1.6;
       min-height: 100vh;
       padding: 4rem 1.5rem 6rem;
+      position: relative;
+      overflow-x: hidden;
     }
 
     .container {
@@ -38,9 +40,23 @@
       position: relative;
     }
 
-    header {
-      text-align: center;
-      margin-bottom: 5rem;
+    header, .description, .snippets, .platforms, footer {
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeInUp 1.2s forwards;
+    }
+
+    header { animation-delay: 0.2s; }
+    .description { animation-delay: 0.5s; }
+    .snippets { animation-delay: 0.8s; }
+    .platforms { animation-delay: 1.1s; }
+    footer { animation-delay: 1.4s; }
+
+    @keyframes fadeInUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
 
     .cover {
@@ -50,6 +66,11 @@
       display: block;
       border-radius: 4px;
       box-shadow: 0 20px 60px rgba(0,0,0,0.65);
+      transition: transform 0.4s ease;
+    }
+
+    .cover:hover {
+      transform: scale(1.02);
     }
 
     h1 {
@@ -57,6 +78,7 @@
       font-weight: 500;
       letter-spacing: -0.03em;
       margin-bottom: 0.3rem;
+      text-align: center;
     }
 
     .genre {
@@ -65,26 +87,70 @@
       color: var(--accent);
       margin-bottom: 0.8rem;
       letter-spacing: 0.02em;
+      text-align: center;
     }
 
     .subtitle {
       font-size: 1.4rem;
       color: var(--text-muted);
       margin-bottom: 1.2rem;
+      text-align: center;
     }
 
     .meta {
       font-size: 0.95rem;
       color: var(--text-muted);
       margin-bottom: 3.5rem;
+      text-align: center;
     }
 
     .description {
       font-size: 1.1rem;
       color: var(--text);
-      margin: 0 auto 3.5rem;
+      margin: 0 auto 2.5rem;
       max-width: 560px;
       text-align: center;
+    }
+
+    .snippets {
+      margin: 3rem 0 4rem;
+    }
+
+    .snippet {
+      margin-bottom: 2.5rem;
+    }
+
+    .snippet h3 {
+      font-size: 1.3rem;
+      font-weight: 500;
+      color: var(--accent);
+      margin-bottom: 1rem;
+      text-align: center;
+    }
+
+    .soundcloud-wrapper {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      backdrop-filter: blur(6px);
+      transition: transform 0.4s ease;
+    }
+
+    .soundcloud-wrapper:hover {
+      transform: translateY(-4px);
+    }
+
+    .soundcloud-wrapper iframe {
+      display: block;
+      width: 100%;
+      height: 166px;
+      border: none;
+    }
+
+    .soundcloud-wrapper ~ div,
+    .soundcloud-wrapper + div {
+      display: none !important;
     }
 
     .platforms {
@@ -104,7 +170,7 @@
       text-decoration: none;
       font-weight: 500;
       text-align: center;
-      transition: all 0.25s ease;
+      transition: all 0.4s ease;
       backdrop-filter: blur(6px);
     }
 
@@ -112,7 +178,7 @@
       background: rgba(255,255,255,0.07);
       border-color: var(--accent-dark);
       color: var(--accent);
-      transform: translateY(-1px);
+      transform: translateY(-2px);
     }
 
     footer {
@@ -126,6 +192,7 @@
       h1 { font-size: 2.5rem; }
       .genre { font-size: 1rem; }
       .cover { max-width: 320px; }
+      .snippet h3 { font-size: 1.2rem; }
     }
   </style>
 </head>
@@ -139,12 +206,30 @@
       <h1>2026</h1>
       <div class="genre">Electronic</div>
       <div class="subtitle">mxngpe</div>
-      <div class="meta">Release Date: 08.02.2026</div>
+      <div class="meta">Release Date: 08.02.2025</div>
     </header>
 
     <p class="description">
       2023-2026
     </p>
+
+    <div class="snippets">
+      <div class="snippet">
+        <h3>Snippet 2025</h3>
+        <div class="soundcloud-wrapper">
+          <iframe width="100%" height="166" scrolling="no" frameborder="no" allow="autoplay"
+            src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/soundcloud%3Atracks%3A2256547928%3Fsecret_token%3Ds-HXEBdZiQihp&color=%237a9a8a&auto_play=false&hide_related=true&show_comments=false&show_user=false&show_reposts=false&show_teaser=false"></iframe>
+        </div>
+      </div>
+
+      <div class="snippet">
+        <h3>Snippet 2023</h3>
+        <div class="soundcloud-wrapper">
+          <iframe width="100%" height="166" scrolling="no" frameborder="no" allow="autoplay"
+            src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/soundcloud%3Atracks%3A2256546377%3Fsecret_token%3Ds-0q9LLZCSOj4&color=%237a9a8a&auto_play=false&hide_related=true&show_comments=false&show_user=false&show_reposts=false&show_teaser=false"></iframe>
+        </div>
+      </div>
+    </div>
 
     <div class="platforms">
       <a href="https://open.spotify.com/artist/7vKg49CyCY7UGSyi1E8lwD" class="btn" target="_blank" rel="noopener noreferrer">Spotify — Coming Soon</a>
